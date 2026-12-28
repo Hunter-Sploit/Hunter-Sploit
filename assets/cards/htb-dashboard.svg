@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460" role="img" aria-labelledby="title desc">
+  <title id="title">Hack The Box progress</title>
+  <desc id="desc">Level: 81. Weekly streak: 31 weeks. XP rank: Prodigy II. Labs rank: Pro Hacker. Machines solved: 51. Challenges solved: 85. Sherlocks solved: 1. Labs badges: 28. Academy badges: 56. Manually verified 2026-12-28.</desc>
+  <rect x="1" y="1" width="798" height="458" rx="14" fill="#101924" stroke="#30363d" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#e6edf3">
+    <rect x="18" y="18" width="764" height="126" rx="14" fill="#172231" stroke="#2a394b"/>
+    <text x="114" y="82" font-size="48" font-weight="700" fill="#9fef00" text-anchor="middle">81</text>
+    <text x="114" y="110" font-size="20" font-weight="500" fill="#aab8c8" text-anchor="middle">Level</text>
+    <path d="M209 43v76" stroke="#354559" stroke-width="2"/>
+    <text x="304" y="82" font-size="26" font-weight="700" fill="#9fef00" text-anchor="middle">Prodigy II</text>
+    <text x="304" y="110" font-size="20" font-weight="500" fill="#aab8c8" text-anchor="middle">XP rank</text>
+    <path d="M400 43v76" stroke="#354559" stroke-width="2"/>
+    <text x="496" y="82" font-size="30" font-weight="700" fill="#e6edf3" text-anchor="middle">31 weeks</text>
+    <path transform="translate(419 91) scale(.72)" fill="#9fef00" d="M14 0C17 12 28 12 28 24A14 14 0 0 1 0 24C0 17 4 12 8 8C7 14 10 16 12 16C15 11 12 6 14 0Z"/>
+    <text x="508" y="110" font-size="20" font-weight="500" fill="#aab8c8" text-anchor="middle">Weekly streak</text>
+    <path d="M591 43v76" stroke="#354559" stroke-width="2"/>
+    <text x="686" y="82" font-size="26" font-weight="700" fill="#e6edf3" text-anchor="middle">Pro Hacker</text>
+    <text x="686" y="110" font-size="20" font-weight="500" fill="#aab8c8" text-anchor="middle">Labs rank</text>
+    <rect x="18" y="160" width="245" height="116" rx="14" fill="#172231" stroke="#2a394b"/>
+    <text x="140" y="216" font-size="39" font-weight="700" fill="#9fef00" text-anchor="middle">51</text>
+    <text x="140" y="252" font-size="23" font-weight="500" fill="#c0ccda" text-anchor="middle">Machines solved</text>
+    <rect x="277" y="160" width="245" height="116" rx="14" fill="#172231" stroke="#2a394b"/>
+    <text x="399" y="216" font-size="39" font-weight="700" fill="#9fef00" text-anchor="middle">85</text>
+    <text x="399" y="252" font-size="23" font-weight="500" fill="#c0ccda" text-anchor="middle">Challenges solved</text>
+    <rect x="536" y="160" width="245" height="116" rx="14" fill="#172231" stroke="#2a394b"/>
+    <text x="658" y="216" font-size="39" font-weight="700" fill="#9fef00" text-anchor="middle">1</text>
+    <text x="658" y="252" font-size="23" font-weight="500" fill="#c0ccda" text-anchor="middle">Sherlocks solved</text>
+    <rect x="18" y="290" width="375" height="116" rx="14" fill="#172231" stroke="#2a394b"/>
+    <text x="205" y="346" font-size="39" font-weight="700" fill="#9fef00" text-anchor="middle">28</text>
+    <text x="205" y="382" font-size="23" font-weight="500" fill="#c0ccda" text-anchor="middle">Labs badges</text>
+    <rect x="407" y="290" width="375" height="116" rx="14" fill="#172231" stroke="#2a394b"/>
+    <text x="594" y="346" font-size="39" font-weight="700" fill="#9fef00" text-anchor="middle">56</text>
+    <text x="594" y="382" font-size="23" font-weight="500" fill="#c0ccda" text-anchor="middle">Academy badges</text>
+    <text x="400" y="440" font-size="21" font-weight="500" fill="#aab8c8" text-anchor="middle">Manually verified 2026-12-28</text>
+  </g>
+</svg>

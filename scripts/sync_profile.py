@@ -63,11 +63,11 @@ def text(x, y, size, value, color="#e6edf3", weight=600, anchor="middle"):
             f'fill="{color}" text-anchor="{anchor}">{escape(str(value))}</text>')
 
 
-def card(width, height, title, desc, body):
+def card(width, height, title, desc, body, background="#161b22"):
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">{escape(title)}</title>
   <desc id="desc">{escape(desc)}</desc>
-  <rect x="1" y="1" width="{width-2}" height="{height-2}" rx="14" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <rect x="1" y="1" width="{width-2}" height="{height-2}" rx="14" fill="{background}" stroke="#30363d" stroke-width="2"/>
   <g font-family="Arial, Helvetica, sans-serif" fill="#e6edf3">
     {body}
   </g>
@@ -261,84 +261,87 @@ def training(htb, assets):
         if rank is not None:
             require(re.fullmatch(r"[A-Za-z][A-Za-z0-9 -]{0,23}", rank), "Invalid rank label")
 
-    images = []
-    def add(group, name, height, body, metrics):
-        past(verified)
-        desc = ". ".join(metrics) + ". Manually verified " + verified + "."
-        key = "htb-" + group
-        assets[key] = card(800, height, name, desc, "\n    ".join(body))
-        images.append(f'  <img src="assets/cards/{key}.svg" width="800" alt="{escape(name + ". " + desc)}">')
-
-    stats = []
-    for key, name in (("level", "Level"), ("weeklyStreak", "Weekly streak"), ("combinedBadges", "Combined badges"),
+    metrics = []
+    for key, name in (("level", "Level"), ("weeklyStreak", "Weekly streak"),
                       ("xp", "Lifetime XP" if period == "lifetime" else "XP (last 12 months)")):
         value = shared[key]
         if value is not None:
-            count(value, 0, 1999999998)
+            count(value)
             suffix = (" week" if value == 1 else " weeks") if key == "weeklyStreak" else ""
-            stats.append((name, f"{value:,}" + suffix))
-    xp_rank = shared["xpRank"]
-    if stats or xp_rank:
-        heading = "XP rank: " + xp_rank if xp_rank else "Shared progress"
-        body = [text(28, 44, 25, heading, GREEN, 700, "start"),
-                text(772, 43, 21, "Manually verified " + str(verified), MUTED, 500, "end")]
-        for i, (name, value) in enumerate(stats):
-            width = 768 / len(stats)
-            x = round(16 + (i + .5) * width)
-            if i:
-                body.append(f'<path d="M{round(16+i*width)} 76v80" stroke="#30363d" stroke-width="2"/>')
-            body.append(text(x, 116, min(44, int(1.5 * width / len(value))), value, weight=700))
-            body.append(text(x, 153, min(23, int(1.65 * width / len(name))), name, MUTED, 500))
-        add("shared", "Hack The Box progression", 182 if stats else 70, body,
-            [heading] + [f"{name}: {value}" for name, value in stats])
+            metrics.append((name, f"{value:,}" + suffix))
 
-    for key, title, group, metrics in (
-        ("labs", "HTB Labs", labs, [
-            ("Machines solved", "machinesSolved", "machinesTotal"),
-            ("Challenges solved", "challengesSolved", "challengesTotal"),
-            ("Sherlocks solved", "sherlocksSolved", "sherlocksTotal"),
-            ("Badges earned", "badges", "badgesTotal"),
-            ("Global ranking", "globalRanking", None)]),
-        ("academy", "HTB Academy", academy, [
-            ("Badges earned", "badges", "badgesTotal"),
-            ("Modules completed", "modulesCompleted", None),
-            ("Skill paths completed", "skillPathsCompleted", None),
-            ("Job role paths completed", "jobRolePathsCompleted", None),
-            ("Certifications", "certifications", None)]),
+    tiles = []
+    for group, fields_to_show in (
+        (labs, [("Machines solved", "machinesSolved", "machinesTotal"),
+                ("Challenges solved", "challengesSolved", "challengesTotal"),
+                ("Sherlocks solved", "sherlocksSolved", "sherlocksTotal"),
+                ("Labs badges", "badges", "badgesTotal"),
+                ("Global ranking", "globalRanking", None)]),
+        (academy, [("Academy badges", "badges", "badgesTotal"),
+                   ("Modules completed", "modulesCompleted", None),
+                   ("Skill paths completed", "skillPathsCompleted", None),
+                   ("Job role paths completed", "jobRolePathsCompleted", None),
+                   ("Certifications", "certifications", None)]),
     ):
-        rows = []
-        for name, field, denominator in metrics:
-            value = group[field]
-            total = group[denominator] if denominator else None
+        for name, key, total_key in fields_to_show:
+            value = group[key]
+            total = group[total_key] if total_key else None
             if total is not None:
                 count(total, 1)
                 require(value is not None, "Total without a verified count")
             if value is not None:
-                count(value, int(field == "globalRanking"), total or 999999999)
-                rows.append((name, value, total))
-        rank = group.get("hackerRank")
-        if not rows and not rank:
+                count(value, int(key == "globalRanking"), total or 999999999)
+                tiles.append((name, f"{value:,}"))
+
+    ranks = [("XP rank", shared["xpRank"]), ("Labs rank", labs["hackerRank"])]
+    ranks = [(name, value) for name, value in ranks if value is not None]
+    if not (ranks or metrics or tiles):
+        require(verified is None, "Verification date without metrics")
+        return ""
+    past(verified)
+
+    # Keep the verified progress together, even when only one group has data.
+    body = []
+    y = 18
+    def panel(x, y, width, height):
+        body.append(f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="14" fill="#172231" stroke="#2a394b"/>')
+
+    if ranks or metrics:
+        panel(18, y, 764, 126)
+        header = sorted(metrics + ranks, key=lambda t: t[0] not in ("Level", "XP rank"))
+        for i, (name, value) in enumerate(header):
+            width = 764 / len(header)
+            center = round(18 + width * (i + .5))
+            if i:
+                body.append(f'<path d="M{round(18 + width*i)} 43v76" stroke="#354559" stroke-width="2"/>')
+            size = min(48 if name == "Level" else 30, int((width - 20) / (.64 * len(value))))
+            body.append(text(center, 82, size, value, GREEN if name in ("Level", "XP rank") else "#e6edf3", 700))
+            if name == "Weekly streak":
+                body.append(f'<path transform="translate({center-77} 91) scale(.72)" fill="{GREEN}" d="M14 0C17 12 28 12 28 24A14 14 0 0 1 0 24C0 17 4 12 8 8C7 14 10 16 12 16C15 11 12 6 14 0Z"/>')
+                center += 12
+            body.append(text(center, 110, 20, name, "#aab8c8", 500))
+        y += 142
+
+    activity = [t for t in tiles if t[0].endswith("solved")]
+    badges = [t for t in tiles if t[0].endswith("badges")]
+    extras = [t for t in tiles if t not in activity + badges]
+    for row in [activity, badges] + [extras[i:i+2] for i in range(0, len(extras), 2)]:
+        if not row:
             continue
-        body = [text(28, 44, 27, title, GREEN, 700, "start")]
-        desc = []
-        if rank:
-            desc.append("Hacker rank: " + rank)
-            body.append(text(772, 43, 24, desc[0], weight=600, anchor="end"))
-        for i, (name, value, total) in enumerate(rows):
-            # A single remaining measurement spans the row, including Academy badges.
-            wide = i == len(rows)-1 and i % 2 == 0
-            x, y = 28 + 390 * (i % 2), 93 + 76 * (i // 2)
-            width = 744 if wide else 354
-            number = f"{value:,}" + (f" / {total:,}" if total else "")
-            desc.append(f"{name}: {number}")
-            size = min(23, int((width-12) / (len(name)*.52 + len(number)*.60)))
-            body.append(text(x, y, size, name, weight=500, anchor="start"))
-            body.append(text(x+width, y, size, number, BLUE, 700, "end"))
-            if total:
-                body.append(progress(x, y+18, width, value, total))
-        add(key, title, 70 + 76*((len(rows)+1)//2), body, desc)
-    require(images or verified is None, "Verification date without metrics")
-    return centered(images) if images else ""
+        width = (764 - 14 * (len(row)-1)) // len(row)
+        for i, (name, value) in enumerate(row):
+            x = 18 + i*(width + 14)
+            panel(x, y, width, 116)
+            center = x + width // 2
+            body.append(text(center, y+56, min(39, int((width-24)/(.62*len(value)))), value, GREEN, 700))
+            body.append(text(center, y+92, min(23, int((width-18)/(.58*len(name)))), name, "#c0ccda", 500))
+        y += 130
+
+    stamp = "Manually verified " + verified
+    body.append(text(400, y+20, 21, stamp, "#aab8c8", 500))
+    desc = ". ".join(f"{name}: {value}" for name, value in metrics + ranks + tiles) + ". " + stamp + "."
+    assets["htb-dashboard"] = card(800, y+40, "Hack The Box progress", desc, "\n    ".join(body), "#101924")
+    return f'![Hack The Box progress. {escape(desc)}](assets/cards/htb-dashboard.svg)'
 
 
 def credentials(records):
@@ -403,7 +406,7 @@ def synchronize(raw, root):
         old, closing, after = tail.partition(end)
         require(closing and "<!-- PROFILE:" not in old and "BLOG-POST-LIST:" not in old, "Invalid section boundaries")
         if name in ("HTB", "SEASONS", "CTF"):
-            obsolete.update(re.findall(r'src="assets/cards/([a-z0-9-]+\.svg)"', old))
+            obsolete.update(re.findall(r'(?:src="|\()assets/cards/([a-z0-9-]+\.svg)', old))
         if name == "HTB" and "Manually verified " in old:
             previous = max(re.findall(r"Manually verified (\d{4}-\d{2}-\d{2})", old))
             require((data["htb"]["lastVerified"] or "") >= previous, "Stale HTB snapshot")
