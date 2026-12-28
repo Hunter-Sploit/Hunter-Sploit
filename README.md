@@ -1,9 +1,11 @@
-![HunterSploit, Security Researcher | Aspiring Red Teamer. Offensive Security · Vulnerability Research](assets/banner.svg)
+![HunterSploit. Offensive Security Researcher. BUILD. BREAK. PATCH.](assets/banner.svg)
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-161b22?style=for-the-badge&logo=googlechrome&logoColor=58a6ff)](https://huntersploit.me/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-161b22?style=for-the-badge&logo=linkedin&logoColor=58a6ff)](https://www.linkedin.com/in/huntersploit/)
-[![X](https://img.shields.io/badge/X-161b22?style=for-the-badge&logo=x&logoColor=58a6ff)](https://x.com/HunterSploit)
-[![Medium](https://img.shields.io/badge/Medium-161b22?style=for-the-badge&logo=medium&logoColor=58a6ff)](https://medium.com/@huntersploit)
+<p align="center">
+  <a href="https://huntersploit.me/"><img src="assets/social/portfolio.svg" width="120" alt="Portfolio"></a>
+  <a href="https://www.linkedin.com/in/huntersploit/"><img src="assets/social/linkedin.svg" width="120" alt="LinkedIn"></a>
+  <a href="https://x.com/HunterSploit"><img src="assets/social/x.svg" width="120" alt="X"></a>
+  <a href="https://medium.com/@huntersploit"><img src="assets/social/medium.svg" width="120" alt="Medium"></a>
+</p>
 
 ## About Me
 
@@ -15,7 +17,7 @@ I also share technical write-ups and document my research as I continue learning
 
 ## Vulnerability Research
 
-My research has led to five published CVEs and one additional GitHub security advisory.
+![5 published CVEs, 1 additional security advisory, 3 affected products. Severity distribution: 2 high, 3 medium, 1 low.](assets/cards/research.svg)
 
 | Disclosure | Product | Vulnerability | Severity (CVSS) |
 | --- | --- | --- | --- |
@@ -32,37 +34,29 @@ For GHSA-7wrm-pcw6-4g9m, Thelia credits 4n86rakam1 as the reporter and me as the
 
 ## Featured Projects
 
-### [Smart-Crack](https://github.com/Hunter-Sploit/Smart-Crack)
-
-A Python CLI for Linux that identifies likely hash formats and runs Hashcat or John the Ripper. I focus on identification accuracy and making it easy to add support for new formats.
-
-### [HunterSploit Portfolio](https://huntersploit.me/)
-
-My cybersecurity portfolio collects vulnerability disclosures, technical write-ups and competition results.
+<p align="center">
+  <a href="https://github.com/Hunter-Sploit/Smart-Crack"><img src="assets/cards/smart-crack.svg" width="380" alt="Smart-Crack. A Linux CLI for identifying hashes and running Hashcat or John the Ripper. Python, CLI, Security."></a>
+  <a href="https://huntersploit.me/"><img src="assets/cards/portfolio.svg" width="380" alt="HunterSploit Portfolio. My vulnerability disclosures, technical write-ups and competition results. Astro, Research, Blog."></a>
+</p>
 
 ## CTF Achievements
 
-| Competition | Team | Team rank | Solved |
-| --- | --- | ---: | ---: |
-| [HTB Cyber Apocalypse 2026](https://huntersploit.me/media/certificates/cyber-apocalypse-salt-crown.webp) | RansomWeAre | 103 / 6,744 | 136 / 136 |
-| [Google Cloud Security CTF 2026](https://huntersploit.me/media/certificates/google-cloud-cold-room-redacted.webp) | HunterSploit | 185 / 1,677 | 18 / 18 |
+<p align="center">
+  <a href="https://huntersploit.me/media/certificates/cyber-apocalypse-salt-crown.webp"><img src="assets/cards/cyber-apocalypse.svg" width="380" alt="HTB Cyber Apocalypse 2026 participation certificate. RansomWeAre ranked 103 of 6,744 teams, top 1.53%, with 136 of 136 challenges solved."></a>
+  <a href="https://huntersploit.me/media/certificates/google-cloud-cold-room-redacted.webp"><img src="assets/cards/google-cloud.svg" width="380" alt="Google Cloud Security CTF 2026 participation certificate. HunterSploit ranked 185 of 1,677 teams, top 11.03%, with 18 of 18 challenges solved."></a>
+</p>
 
-## Hack The Box Seasons
+## Hack The Box
 
-| Season | Tier | Individual rank |
-| --- | --- | ---: |
-| [Season 12](https://labs.hackthebox.com/achievement/season/2072058/21) | Silver | 2,449 / 6,672 |
-| [Season 11](https://labs.hackthebox.com/achievement/season/2072058/15) | Platinum | 1,863 / 12,396 |
-| [Season 10](https://labs.hackthebox.com/achievement/season/2072058/13) | Ruby | 3,045 / 12,294 |
+[HunterSploit profile](https://profile.hackthebox.com/profile/019cda2b-9f12-711e-a2b9-0705b421f540) · [Official badge](https://www.hackthebox.com/badge/image/2072058)
+
+<p align="center">
+  <a href="https://labs.hackthebox.com/achievement/season/2072058/21"><img src="assets/cards/season-12.svg" width="245" alt="Hack The Box Season 12, Silver. Individual rank 2,449 of 6,672."></a>
+  <a href="https://labs.hackthebox.com/achievement/season/2072058/15"><img src="assets/cards/season-11.svg" width="245" alt="Hack The Box Season 11, Platinum. Individual rank 1,863 of 12,396."></a>
+  <a href="https://labs.hackthebox.com/achievement/season/2072058/13"><img src="assets/cards/season-10.svg" width="245" alt="Hack The Box Season 10, Ruby. Individual rank 3,045 of 12,294."></a>
+</p>
 
 <!-- Future section: Certifications & Training -->
-
-## Cybersecurity Platforms
-
-I practice in Hack The Box labs and work through guided rooms on TryHackMe.
-
-[![HunterSploit on Hack The Box](https://www.hackthebox.com/badge/image/2072058)](https://profile.hackthebox.com/profile/019cda2b-9f12-711e-a2b9-0705b421f540)
-[![TryHackMe](https://img.shields.io/badge/TryHackMe-161b22?style=for-the-badge&logo=tryhackme&logoColor=58a6ff)](https://tryhackme.com/p/HunterSploit)
 
 ## Latest Write-ups
 

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="218" viewBox="0 0 480 218" role="img" aria-labelledby="title desc">
+  <title id="title">HunterSploit Portfolio</title>
+  <desc id="desc">My vulnerability disclosures, technical write-ups and competition results. Astro, Research, Blog</desc>
+  <rect x="1" y="1" width="478" height="216" rx="14" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#e6edf3">
+    <g transform="translate(25 26)" fill="none" stroke="#58a6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="0" y="1" width="34" height="28" rx="4"/><path d="M0 9H34M6 5H7M11 5H12"/></g>
+    <text x="76" y="52" font-size="30" font-weight="700" fill="#e6edf3" text-anchor="start">HunterSploit Portfolio</text>
+    <text x="25" y="100" font-size="23" font-weight="400" fill="#e6edf3" text-anchor="start">My vulnerability disclosures, technical</text>
+    <text x="25" y="131" font-size="23" font-weight="400" fill="#e6edf3" text-anchor="start">write-ups and competition results.</text>
+    <rect x="25" y="157" width="80" height="37" rx="7" fill="#21262d"/>
+    <text x="65" y="183" font-size="20" font-weight="600" fill="#58a6ff" text-anchor="middle">Astro</text>
+    <rect x="115" y="157" width="127" height="37" rx="7" fill="#21262d"/>
+    <text x="178.5" y="183" font-size="20" font-weight="600" fill="#58a6ff" text-anchor="middle">Research</text>
+    <rect x="252" y="157" width="67" height="37" rx="7" fill="#21262d"/>
+    <text x="285.5" y="183" font-size="20" font-weight="600" fill="#58a6ff" text-anchor="middle">Blog</text>
+  </g>
+</svg>
