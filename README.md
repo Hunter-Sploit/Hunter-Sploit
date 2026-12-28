@@ -52,7 +52,7 @@ For GHSA-7wrm-pcw6-4g9m, Thelia credits 4n86rakam1 as the reporter and me as the
 
 ## Hack The Box
 
-[HunterSploit profile](https://profile.hackthebox.com/profile/019cda2b-9f12-711e-a2b9-0705b421f540) · [Official badge](https://www.hackthebox.com/badge/image/2072058)
+[HunterSploit profile](https://profile.hackthebox.com/profile/019cda2b-9f12-711e-a2b9-0705b421f540) 
 
 <!-- PROFILE:HTB:START -->
 <p align="center">
