@@ -74,4 +74,6 @@ I practice in Hack The Box labs and work through guided rooms on TryHackMe.
 
 [View all write-ups](https://huntersploit.me/blog/)
 
-<!-- GitHub Activity: pending first successful generation -->
+## GitHub Activity
+
+![GitHub statistics for Hunter-Sploit](assets/stats.svg)
