@@ -64,5 +64,14 @@ I practice in Hack The Box labs and work through guided rooms on TryHackMe.
 [![HunterSploit on Hack The Box](https://www.hackthebox.com/badge/image/2072058)](https://profile.hackthebox.com/profile/019cda2b-9f12-711e-a2b9-0705b421f540)
 [![TryHackMe](https://img.shields.io/badge/TryHackMe-161b22?style=for-the-badge&logo=tryhackme&logoColor=58a6ff)](https://tryhackme.com/p/HunterSploit)
 
-<!-- Future section: Latest Write-ups -->
-<!-- Future section: GitHub Activity -->
+## Latest Write-ups
+
+<!-- BLOG-POST-LIST:START -->
+- [EscapeTwo](https://huntersploit.me/blog/escapetwo/)
+- [Active](https://huntersploit.me/blog/active/)
+- [Escape](https://huntersploit.me/blog/escape/)
+<!-- BLOG-POST-LIST:END -->
+
+[View all write-ups](https://huntersploit.me/blog/)
+
+<!-- GitHub Activity: pending first successful generation -->
