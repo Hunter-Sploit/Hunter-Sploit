@@ -300,45 +300,95 @@ def training(htb, assets):
         return ""
     past(verified)
 
-    # Keep the verified progress together, even when only one group has data.
-    body = []
-    y = 18
+    # Original decorative emblem and line icons. No external assets or fonts.
+    shield = "M20 2L36 8V19Q36 32 20 39Q4 32 4 19V8Z"
+    icons = {
+        "Machines solved": "M3 5H37V29H3ZM20 29V36M12 36H28M3 23H37",
+        "Challenges solved": "M7 37V4C17 -1 23 13 35 5V24C23 32 17 18 7 23",
+        "Sherlocks solved": shield + " M12 20L18 26L29 14",
+        "Labs badges": "M13 23L9 38L17 34L20 38L23 34L31 38L27 23M32 14A12 12 0 1 1 8 14A12 12 0 1 1 32 14ZM20 8L22 12L27 13L23 16L24 21L20 18L16 21L17 16L13 13L18 12Z",
+        "Academy badges": "M1 14L20 5L39 14L20 23ZM9 18V29Q20 37 31 29V18M37 15V30",
+    }
+    muted = "#a9b6c4"
+    body = [
+        f'<path d="M49 22L70 34V58L49 70L28 58V34Z M28 34L49 46L70 34M49 46V70" fill="none" stroke="{GREEN}" stroke-width="4" stroke-linejoin="round"/>',
+        text(87, 55, 26, "HACK THE BOX", GREEN, 700, "start"),
+        text(772, 55, 25, "HunterSploit", weight=700, anchor="end"),
+    ]
+
     def panel(x, y, width, height):
         body.append(f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="14" fill="#172231" stroke="#2a394b"/>')
 
-    if ranks or metrics:
-        panel(18, y, 764, 126)
-        header = sorted(metrics + ranks, key=lambda t: t[0] not in ("Level", "XP rank"))
-        for i, (name, value) in enumerate(header):
-            width = 764 / len(header)
-            center = round(18 + width * (i + .5))
-            if i:
-                body.append(f'<path d="M{round(18 + width*i)} 43v76" stroke="#354559" stroke-width="2"/>')
-            size = min(48 if name == "Level" else 30, int((width - 20) / (.64 * len(value))))
-            body.append(text(center, 82, size, value, GREEN if name in ("Level", "XP rank") else "#e6edf3", 700))
-            if name == "Weekly streak":
-                body.append(f'<path transform="translate({center-77} 91) scale(.72)" fill="{GREEN}" d="M14 0C17 12 28 12 28 24A14 14 0 0 1 0 24C0 17 4 12 8 8C7 14 10 16 12 16C15 11 12 6 14 0Z"/>')
-                center += 12
-            body.append(text(center, 110, 20, name, "#aab8c8", 500))
-        y += 142
+    def icon(x, y, path):
+        body.append(f'<path transform="translate({x} {y})" d="{path}" fill="none" stroke="{GREEN}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>')
 
-    activity = [t for t in tiles if t[0].endswith("solved")]
-    badges = [t for t in tiles if t[0].endswith("badges")]
-    extras = [t for t in tiles if t not in activity + badges]
-    for row in [activity, badges] + [extras[i:i+2] for i in range(0, len(extras), 2)]:
+    values = dict(metrics + ranks)
+    level, rank = values.get("Level"), values.get("XP rank")
+    side = [(key, values[key]) for key in ("Weekly streak", "Labs rank") if key in values]
+    y = 88
+    if level or rank:
+        width = 420 if side else 752
+        panel(24, y, width, 192)
+        x = 24 + width // 2
+        body.append(f"""<g transform="translate({x-166} 109)" stroke-linejoin="round">
+      <path d="M74 0L137 36V109L74 148L11 109V36Z" stroke="{GREEN}" stroke-width="3" fill="#101924"/>
+      <path d="M74 12L126 42V103L74 134L22 103V42Z" fill="#20342e" stroke="#557e36" stroke-width="2"/>
+      <path d="M74 24L115 67L74 111L33 67Z" fill="{GREEN}"/>
+      <path d="M74 42L99 68L74 94L49 68Z" fill="#172231"/>
+      <path d="M74 53L88 68L74 83L60 68Z" fill="{GREEN}"/>
+      <path d="M22 81L54 113L22 98ZM126 81L94 113L126 98Z" fill="#72b522"/>
+    </g>""")
+        center = x + 80
+        if level:
+            body.append(text(center, 127 if rank else 156, 21, "LEVEL", muted, 700))
+            body.append(text(center, 195 if rank else 224, min(72, 280 // len(level)), level, GREEN, 700))
+        if rank:
+            body.append(text(center, 232 if level else 182, min(30, 315 // len(rank)), rank, weight=700))
+            grade = rank.split()[-1]
+            if grade in ("I", "II", "III"):
+                for i in range(3):
+                    color = GREEN if i < len(grade) else "#435164"
+                    body.append(f'<path d="M{center - 35 + 25*i} {250 if level else 207}h20l-5 8h-20Z" fill="{color}"/>')
+    for i, (name, value) in enumerate(side):
+        x = 460 if level or rank else 24
+        width = 776 - x
+        top = y + i * 102
+        height = 90 if len(side) == 2 else 192
+        panel(x, top, width, height)
+        mid = top + height // 2
+        if name == "Weekly streak":
+            body.append(f'<path transform="translate({x+27} {mid-23})" fill="#ff794d" d="M21 0C24 15 40 18 40 30A19 19 0 0 1 2 30C2 20 8 14 13 10C11 18 16 20 18 20C23 12 18 7 21 0Z"/>')
+        else:
+            icon(x + 27, mid - 20, shield + " M12 20L18 26L29 14")
+        body.append(text(x+87, mid-6, 21, name, muted, 500, "start"))
+        body.append(text(x+87, mid+28, min(29, int((width-104)/(.64*len(value)))), value, weight=700, anchor="start"))
+    if level or rank or side:
+        y += 192
+
+    activity = [item for item in tiles if item[0].endswith("solved")]
+    badges = [item for item in tiles if item[0].endswith("badges")]
+    extras = [item for item in tiles if item not in activity + badges] + [item for item in metrics if item[0].endswith("XP") or item[0].startswith("XP ")]
+    for heading, row in (("LABS ACTIVITY", activity), ("BADGES EARNED", badges), ("OTHER PROGRESS", extras)):
         if not row:
             continue
-        width = (764 - 14 * (len(row)-1)) // len(row)
-        for i, (name, value) in enumerate(row):
-            x = 18 + i*(width + 14)
-            panel(x, y, width, 116)
-            center = x + width // 2
-            body.append(text(center, y+56, min(39, int((width-24)/(.62*len(value)))), value, GREEN, 700))
-            body.append(text(center, y+92, min(23, int((width-18)/(.58*len(name)))), name, "#c0ccda", 500))
-        y += 130
+        body.append(text(26, y+40, 21, heading, muted, 700, "start"))
+        y += 56
+        for start in range(0, len(row), 3):
+            group = row[start:start+3]
+            width = (752 - 16 * (len(group)-1)) // len(group)
+            for i, (name, value) in enumerate(group):
+                x = 24 + i*(width + 16)
+                panel(x, y, width, 116)
+                center = x + width // 2
+                if name in icons:
+                    icon(x + 24, y + 21, icons[name])
+                    center += 22
+                body.append(text(center, y+57, min(40, int((width-94)/(.64*len(value)))), value, weight=700))
+                body.append(text(x+width//2, y+94, min(22, int((width-16)/(.58*len(name)))), name, muted, 500))
+            y += 132
 
     stamp = "Manually verified " + verified
-    body.append(text(400, y+20, 21, stamp, "#aab8c8", 500))
+    body.append(text(400, y+20, 21, stamp, muted, 500))
     desc = ". ".join(f"{name}: {value}" for name, value in metrics + ranks + tiles) + ". " + stamp + "."
     assets["htb-dashboard"] = card(800, y+40, "Hack The Box progress", desc, "\n    ".join(body), "#101924")
     return f'![Hack The Box progress. {escape(desc)}](assets/cards/htb-dashboard.svg)'
