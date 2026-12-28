@@ -30,7 +30,6 @@ I also share technical write-ups and document my research as I continue learning
 | [CVE-2026-105397](https://www.cve.org/CVERecord?id=CVE-2026-105397) | LearnPress | Stored XSS | Medium 5.1 (v4.0) |
 <!-- PROFILE:RESEARCH:END -->
 
-For GHSA-7wrm-pcw6-4g9m, Thelia credits 4n86rakam1 as the reporter and me as the finder.
 
 [Research and disclosure details](https://huntersploit.me/research/)
 
