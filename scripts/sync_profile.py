@@ -2,6 +2,7 @@
 
 import argparse
 import base64
+import hashlib
 import json
 import re
 from collections import Counter
@@ -403,7 +404,8 @@ def training(htb, assets):
     body.append(text(400, y+20, 21, stamp, muted, 500))
     desc = ". ".join(f"{name}: {value}" for name, value in metrics + ranks + tiles) + ". " + stamp + "."
     assets["htb-dashboard"] = card(800, y+40, "Hack The Box progress", desc, "\n    ".join(body), "#101924")
-    return f'![Hack The Box progress. {escape(desc)}](assets/cards/htb-dashboard.svg)'
+    version = hashlib.sha256(assets["htb-dashboard"].encode("utf-8")).hexdigest()[:12]
+    return f'![Hack The Box progress. {escape(desc)}](assets/cards/htb-dashboard.svg?v={version})'
 
 
 def credentials(records):
