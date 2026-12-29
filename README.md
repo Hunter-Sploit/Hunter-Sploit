@@ -72,6 +72,7 @@ I also share technical write-ups and document my research as I continue learning
 ## Latest Write-ups
 
 <!-- BLOG-POST-LIST:START -->
+- [Fluffy](https://huntersploit.me/blog/fluffy/)
 - [EscapeTwo](https://huntersploit.me/blog/escapetwo/)
 - [Active](https://huntersploit.me/blog/active/)
 - [Escape](https://huntersploit.me/blog/escape/)
