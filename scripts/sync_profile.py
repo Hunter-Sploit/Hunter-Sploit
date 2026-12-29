@@ -1,6 +1,7 @@
 """Refresh the marked profile sections from the portfolio's public static JSON."""
 
 import argparse
+import base64
 import json
 import re
 from collections import Counter
@@ -330,7 +331,12 @@ def training(htb, assets):
         width = 420 if side else 752
         panel(24, y, width, 192)
         x = 24 + width // 2
-        body.append(f"""<g transform="translate({x-166} 109)" stroke-linejoin="round">
+        if rank in ("Prodigy I", "Prodigy II", "Prodigy III", "Prodigy"):
+            artwork = Path(__file__).resolve().parents[1] / CARDS / "prodigy.png"
+            encoded = base64.b64encode(artwork.read_bytes()).decode("ascii")
+            body.append(f'<image x="{x-178}" y="109" width="172" height="148" href="data:image/png;base64,{encoded}"/>')
+        else:
+            body.append(f"""<g transform="translate({x-166} 109)" stroke-linejoin="round">
       <path d="M74 0L137 36V109L74 148L11 109V36Z" stroke="{GREEN}" stroke-width="3" fill="#101924"/>
       <path d="M74 12L126 42V103L74 134L22 103V42Z" fill="#20342e" stroke="#557e36" stroke-width="2"/>
       <path d="M74 24L115 67L74 111L33 67Z" fill="{GREEN}"/>
