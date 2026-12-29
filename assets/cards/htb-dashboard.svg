@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="696" viewBox="0 0 800 696" role="img" aria-labelledby="title desc">
   <title id="title">Hack The Box progress</title>
-  <desc id="desc">Level: 81. Weekly streak: 31 weeks. XP rank: Prodigy II. Labs rank: Pro Hacker. Machines solved: 51. Challenges solved: 85. Sherlocks solved: 1. Labs badges: 28. Academy badges: 56. Manually verified 2026-12-28.</desc>
+  <desc id="desc">Level: 81. Weekly streak: 32 weeks. XP rank: Prodigy II. Labs rank: Pro Hacker. Machines solved: 51. Challenges solved: 85. Sherlocks solved: 1. Labs badges: 28. Academy badges: 56. Manually verified 2026-12-28.</desc>
   <rect x="1" y="1" width="798" height="694" rx="14" fill="#101924" stroke="#30363d" stroke-width="2"/>
   <g font-family="Arial, Helvetica, sans-serif" fill="#e6edf3">
     <path d="M49 22L70 34V58L49 70L28 58V34Z M28 34L49 46L70 34M49 46V70" fill="none" stroke="#9fef00" stroke-width="4" stroke-linejoin="round"/>
@@ -17,7 +17,7 @@
     <rect x="460" y="88" width="316" height="90" rx="14" fill="#172231" stroke="#2a394b"/>
     <path transform="translate(487 110)" fill="#ff794d" d="M21 0C24 15 40 18 40 30A19 19 0 0 1 2 30C2 20 8 14 13 10C11 18 16 20 18 20C23 12 18 7 21 0Z"/>
     <text x="547" y="127" font-size="21" font-weight="500" fill="#a9b6c4" text-anchor="start">Weekly streak</text>
-    <text x="547" y="161" font-size="29" font-weight="700" fill="#e6edf3" text-anchor="start">31 weeks</text>
+    <text x="547" y="161" font-size="29" font-weight="700" fill="#e6edf3" text-anchor="start">32 weeks</text>
     <rect x="460" y="190" width="316" height="90" rx="14" fill="#172231" stroke="#2a394b"/>
     <path transform="translate(487 215)" d="M20 2L36 8V19Q36 32 20 39Q4 32 4 19V8Z M12 20L18 26L29 14" fill="none" stroke="#9fef00" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
     <text x="547" y="229" font-size="21" font-weight="500" fill="#a9b6c4" text-anchor="start">Labs rank</text>

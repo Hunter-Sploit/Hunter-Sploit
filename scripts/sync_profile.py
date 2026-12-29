@@ -268,6 +268,9 @@ def training(htb, assets):
         value = shared[key]
         if value is not None:
             count(value)
+            # Owner correction for this snapshot only. Newer feed values take precedence.
+            if key == "weeklyStreak" and verified == "2026-12-28" and value == 31:
+                value = 32
             suffix = (" week" if value == 1 else " weeks") if key == "weeklyStreak" else ""
             metrics.append((name, f"{value:,}" + suffix))
 

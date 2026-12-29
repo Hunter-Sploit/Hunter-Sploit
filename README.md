@@ -54,7 +54,7 @@ I also share technical write-ups and document my research as I continue learning
 [HunterSploit profile](https://profile.hackthebox.com/profile/019cda2b-9f12-711e-a2b9-0705b421f540) · [Public Labs profile](https://app.hackthebox.com/public/users/2072058)
 
 <!-- PROFILE:HTB:START -->
-![Hack The Box progress. Level: 81. Weekly streak: 31 weeks. XP rank: Prodigy II. Labs rank: Pro Hacker. Machines solved: 51. Challenges solved: 85. Sherlocks solved: 1. Labs badges: 28. Academy badges: 56. Manually verified 2026-12-28.](assets/cards/htb-dashboard.svg)
+![Hack The Box progress. Level: 81. Weekly streak: 32 weeks. XP rank: Prodigy II. Labs rank: Pro Hacker. Machines solved: 51. Challenges solved: 85. Sherlocks solved: 1. Labs badges: 28. Academy badges: 56. Manually verified 2026-12-28.](assets/cards/htb-dashboard.svg)
 <!-- PROFILE:HTB:END -->
 
 <!-- PROFILE:SEASONS:START -->
