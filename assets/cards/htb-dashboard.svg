@@ -18,9 +18,9 @@
     <text x="314" y="127" font-size="21" font-weight="700" fill="#a9b6c4" text-anchor="middle">LEVEL</text>
     <text x="314" y="195" font-size="72" font-weight="700" fill="#9fef00" text-anchor="middle">81</text>
     <text x="314" y="232" font-size="30" font-weight="700" fill="#e6edf3" text-anchor="middle">Prodigy II</text>
-    <path d="M279 250h20l-5 8h-20Z" fill="#9fef00"/>
-    <path d="M304 250h20l-5 8h-20Z" fill="#9fef00"/>
-    <path d="M329 250h20l-5 8h-20Z" fill="#435164"/>
+    <path d="M289 246l8 8-8 8-8-8Z" fill="#e6edf3" stroke="#e6edf3" stroke-width="1.5"/>
+    <path d="M314 246l8 8-8 8-8-8Z" fill="#e6edf3" stroke="#e6edf3" stroke-width="1.5"/>
+    <path d="M339 246l8 8-8 8-8-8Z" fill="none" stroke="#a9b6c4" stroke-width="1.5"/>
     <rect x="460" y="88" width="316" height="90" rx="14" fill="#172231" stroke="#2a394b"/>
     <path transform="translate(487 110)" fill="#ff794d" d="M21 0C24 15 40 18 40 30A19 19 0 0 1 2 30C2 20 8 14 13 10C11 18 16 20 18 20C23 12 18 7 21 0Z"/>
     <text x="547" y="127" font-size="21" font-weight="500" fill="#a9b6c4" text-anchor="start">Weekly streak</text>

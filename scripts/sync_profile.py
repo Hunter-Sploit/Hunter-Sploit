@@ -347,8 +347,11 @@ def training(htb, assets):
             grade = rank.split()[-1]
             if grade in ("I", "II", "III"):
                 for i in range(3):
-                    color = GREEN if i < len(grade) else "#435164"
-                    body.append(f'<path d="M{center - 35 + 25*i} {250 if level else 207}h20l-5 8h-20Z" fill="{color}"/>')
+                    x = center + (i - 1) * 25
+                    diamond_y = 254 if level else 211
+                    fill = "#e6edf3" if i < len(grade) else "none"
+                    stroke = "#e6edf3" if i < len(grade) else muted
+                    body.append(f'<path d="M{x} {diamond_y-8}l8 8-8 8-8-8Z" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>')
     for i, (name, value) in enumerate(side):
         x = 460 if level or rank else 24
         width = 776 - x
