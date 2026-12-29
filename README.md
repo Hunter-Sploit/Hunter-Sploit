@@ -59,9 +59,9 @@ I also share technical write-ups and document my research as I continue learning
 
 <!-- PROFILE:SEASONS:START -->
 <p align="center">
-  <a href="https://labs.hackthebox.com/achievement/season/2072058/21"><img src="assets/cards/season-12.svg" width="245" alt="Hack The Box Season 12, Silver. Individual rank 2,449 of 6,672."></a>
-  <a href="https://labs.hackthebox.com/achievement/season/2072058/15"><img src="assets/cards/season-11.svg" width="245" alt="Hack The Box Season 11, Platinum. Individual rank 1,863 of 12,396."></a>
-  <a href="https://labs.hackthebox.com/achievement/season/2072058/13"><img src="assets/cards/season-10.svg" width="245" alt="Hack The Box Season 10, Ruby. Individual rank 3,045 of 12,294."></a>
+  <a href="https://labs.hackthebox.com/achievement/season/2072058/21"><img src="assets/cards/htb-season-12.svg" width="245" alt="Hack The Box Season 12, Silver. Individual rank 2,449 of 6,672."></a>
+  <a href="https://labs.hackthebox.com/achievement/season/2072058/15"><img src="assets/cards/htb-season-11.svg" width="245" alt="Hack The Box Season 11, Platinum. Individual rank 1,863 of 12,396."></a>
+  <a href="https://labs.hackthebox.com/achievement/season/2072058/13"><img src="assets/cards/htb-season-10.svg" width="245" alt="Hack The Box Season 10, Ruby. Individual rank 3,045 of 12,294."></a>
 </p>
 <!-- PROFILE:SEASONS:END -->
 

@@ -209,6 +209,12 @@ def competition(a, assets):
     return linked(ORIGIN+evidence, key, 380, alt+".")
 
 
+def embedded_artwork(filename, x, y, width, height):
+    artwork = Path(__file__).resolve().parents[1] / CARDS / filename
+    encoded = base64.b64encode(artwork.read_bytes()).decode("ascii")
+    return f'<image x="{x}" y="{y}" width="{width}" height="{height}" href="data:image/png;base64,{encoded}"/>'
+
+
 def season(a, assets):
     fields(a, "season tier rank total url")
     count(a["season"], 1, 999)
@@ -216,18 +222,21 @@ def season(a, assets):
     require(re.fullmatch(r"https://labs\.hackthebox\.com/achievement/season/2072058/[1-9][0-9]*", a["url"]), "Wrong season URL")
     name = f'Season {a["season"]}'
     tier = a["tier"]
-    color = {"Silver": "#c1cbd8", "Platinum": "#9edeea", "Ruby": "#ff8f9f"}.get(tier, GREEN)
     rank = f'{a["rank"]:,} / {a["total"]:,}'
-    body = f"""<g transform="translate(30 24)" fill="none" stroke="{color}" stroke-width="3" stroke-linejoin="round">
+    if tier in ("Silver", "Platinum", "Ruby"):
+        emblem = embedded_artwork(tier.lower() + ".png", 19, 10, 68, 78)
+    else:
+        emblem = f"""<g transform="translate(30 24)" fill="none" stroke="{GREEN}" stroke-width="3" stroke-linejoin="round">
       <path d="M20 0L39 11V33L20 44L1 33V11Z M1 11L20 22L39 11M20 22V44"/>
       <path d="M1 33L20 22L39 33" opacity=".5"/>
-    </g>
-    {text(88, 42, 22, name, GREEN, 600, "start")}
-    {text(88, 74, 30, tier, weight=700, anchor="start")}
+    </g>"""
+    body = f"""{emblem}
+    {text(103, 42, 22, name, GREEN, 600, "start")}
+    {text(103, 74, 30, tier, weight=700, anchor="start")}
     <path d="M25 94H295" stroke="#30363d" stroke-width="2"/>
     {text(160, 142, min(32, 480//len(rank)), rank, weight=700)}
     {text(160, 177, 22, "Individual rank", MUTED, 400)}"""
-    key = f'season-{a["season"]}'
+    key = f'htb-season-{a["season"]}'
     assets[key] = card(320, 202, "Hack The Box "+name, f"{tier}, individual rank {rank}.", body)
     return linked(a["url"], key, 245, f'Hack The Box {name}, {tier}. Individual rank {a["rank"]:,} of {a["total"]:,}.')
 
@@ -336,9 +345,7 @@ def training(htb, assets):
         panel(24, y, width, 192)
         x = 24 + width // 2
         if rank in ("Prodigy I", "Prodigy II", "Prodigy III", "Prodigy"):
-            artwork = Path(__file__).resolve().parents[1] / CARDS / "prodigy.png"
-            encoded = base64.b64encode(artwork.read_bytes()).decode("ascii")
-            body.append(f'<image x="{x-178}" y="109" width="172" height="148" href="data:image/png;base64,{encoded}"/>')
+            body.append(embedded_artwork("prodigy.png", x-178, 109, 172, 148))
         else:
             body.append(f"""<g transform="translate({x-166} 109)" stroke-linejoin="round">
       <path d="M74 0L137 36V109L74 148L11 109V36Z" stroke="{GREEN}" stroke-width="3" fill="#101924"/>
