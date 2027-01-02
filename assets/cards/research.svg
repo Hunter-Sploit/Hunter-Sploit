@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="184" viewBox="0 0 800 184" role="img" aria-labelledby="title desc">
   <title id="title">Vulnerability research</title>
-  <desc id="desc">5 published CVEs, 1 additional security advisory, 3 affected products. High 2, Medium 3, Low 1.</desc>
+  <desc id="desc">19 published CVEs, 2 additional security advisories, 7 affected products. High 3, Medium 15, Low 3.</desc>
   <rect x="1" y="1" width="798" height="182" rx="14" fill="#161b22" stroke="#30363d" stroke-width="2"/>
   <g font-family="Arial, Helvetica, sans-serif" fill="#e6edf3">
-    <text x="140" y="63" font-size="46" font-weight="700" fill="#58a6ff" text-anchor="middle">5</text>
+    <text x="140" y="63" font-size="46" font-weight="700" fill="#58a6ff" text-anchor="middle">19</text>
     <text x="140" y="99" font-size="24" font-weight="600" fill="#e6edf3" text-anchor="middle">Published CVEs</text>
-    <text x="400" y="63" font-size="46" font-weight="700" fill="#58a6ff" text-anchor="middle">1</text>
-    <text x="400" y="99" font-size="24" font-weight="600" fill="#e6edf3" text-anchor="middle">Additional advisory</text>
-    <text x="660" y="63" font-size="46" font-weight="700" fill="#58a6ff" text-anchor="middle">3</text>
+    <text x="400" y="63" font-size="46" font-weight="700" fill="#58a6ff" text-anchor="middle">2</text>
+    <text x="400" y="99" font-size="24" font-weight="600" fill="#e6edf3" text-anchor="middle">Additional advisories</text>
+    <text x="660" y="63" font-size="46" font-weight="700" fill="#58a6ff" text-anchor="middle">7</text>
     <text x="660" y="99" font-size="24" font-weight="600" fill="#e6edf3" text-anchor="middle">Affected products</text>
     <path d="M270 28V99M530 28V99M28 119H772" stroke="#30363d" stroke-width="2"/>
     <circle cx="220" cy="151" r="6" fill="#ff938a"/>
-    <text x="236" y="159" font-size="23" font-weight="600" fill="#8b949e" text-anchor="start">High 2</text>
+    <text x="236" y="159" font-size="23" font-weight="600" fill="#8b949e" text-anchor="start">High 3</text>
     <circle cx="360" cy="151" r="6" fill="#e3b66b"/>
-    <text x="376" y="159" font-size="23" font-weight="600" fill="#8b949e" text-anchor="start">Medium 3</text>
+    <text x="376" y="159" font-size="23" font-weight="600" fill="#8b949e" text-anchor="start">Medium 15</text>
     <circle cx="554" cy="151" r="6" fill="#8ac9ac"/>
-    <text x="570" y="159" font-size="23" font-weight="600" fill="#8b949e" text-anchor="start">Low 1</text>
+    <text x="570" y="159" font-size="23" font-weight="600" fill="#8b949e" text-anchor="start">Low 3</text>
   </g>
 </svg>

@@ -18,15 +18,30 @@ I also share technical write-ups and document my research as I continue learning
 ## Vulnerability Research
 
 <!-- PROFILE:RESEARCH:START -->
-![5 published CVEs, 1 additional security advisory, 3 affected products. Severity distribution: 2 high, 3 medium, 1 low.](assets/cards/research.svg)
+![19 published CVEs, 2 additional security advisories, 7 affected products. Severity distribution: 3 high, 15 medium, 3 low.](assets/cards/research.svg)
 
 | Disclosure | Product | Vulnerability | Severity (CVSS) |
 | --- | --- | --- | --- |
+| [CVE-2026-163965](https://www.cve.org/CVERecord?id=CVE-2026-163965) | EGroupware | Not specified | Medium 5.3 (v4.0) |
+| [CVE-2026-163967](https://www.cve.org/CVERecord?id=CVE-2026-163967) | EGroupware | Not specified | Medium 5.3 (v4.0) |
+| [CVE-2026-163963](https://www.cve.org/CVERecord?id=CVE-2026-163963) | ClassicPress | Not specified | Medium 5.3 (v4.0) |
+| [CVE-2026-163966](https://www.cve.org/CVERecord?id=CVE-2026-163966) | EGroupware | Not specified | Medium 5.3 (v4.0) |
+| [CVE-2026-163964](https://www.cve.org/CVERecord?id=CVE-2026-163964) | EGroupware | Not specified | Medium 5.3 (v4.0) |
+| [CVE-2026-164001](https://www.cve.org/CVERecord?id=CVE-2026-164001) | EGroupware | Not specified | Medium 6.3 (v4.0) |
+| [GHSA-m6m2-mcf4-3jcj](https://github.com/EGroupware/egroupware/security/advisories/GHSA-m6m2-mcf4-3jcj) | EGroupware | Not specified | Medium |
+| [CVE-2026-164004](https://www.cve.org/CVERecord?id=CVE-2026-164004) | EGroupware | Not specified | Low 2.3 (v4.0) |
+| [CVE-2026-164005](https://www.cve.org/CVERecord?id=CVE-2026-164005) | EGroupware | Not specified | Low 2.1 (v4.0) |
+| [CVE-2026-164003](https://www.cve.org/CVERecord?id=CVE-2026-164003) | EGroupware | Not specified | Medium 5.3 (v4.0) |
+| [CVE-2026-164007](https://www.cve.org/CVERecord?id=CVE-2026-164007) | EGroupware | Not specified | High 7.6 (v4.0) |
 | [CVE-2026-130676](https://www.cve.org/CVERecord?id=CVE-2026-130676) | Craft CMS | Stored XSS | Medium 5.1 (v4.0) |
+| [GHSA-3xm3-r6m8-8c2g](https://github.com/mikopbx/Core/security/advisories/GHSA-3xm3-r6m8-8c2g) | MikoPBX | Not specified | High |
+| [CVE-2026-164008](https://www.cve.org/CVERecord?id=CVE-2026-164008) | Winter CMS | Not specified | Medium 5.1 (v4.0) |
+| [CVE-2026-164000](https://www.cve.org/CVERecord?id=CVE-2026-164000) | ClassicPress | Not specified | Medium 5.3 (v4.0) |
+| [CVE-2026-164002](https://www.cve.org/CVERecord?id=CVE-2026-164002) | ClassicPress | Not specified | Medium 5.3 (v4.0) |
 | [CVE-2026-112285](https://www.cve.org/CVERecord?id=CVE-2026-112285) | Thelia | Coupon limit bypass | Medium 5.3 (v4.0) |
 | [CVE-2026-109397](https://www.cve.org/CVERecord?id=CVE-2026-109397) | Thelia | Unrestricted file upload | High 8.6 (v4.0) |
 | [CVE-2026-109396](https://www.cve.org/CVERecord?id=CVE-2026-109396) | Thelia | CSV formula injection | Low 2.3 (v4.0) |
-| [GHSA-7wrm-pcw6-4g9m](https://github.com/thelia/thelia/security/advisories/GHSA-7wrm-pcw6-4g9m) | Thelia | HTML execution via file upload | High 8.7 (v3.1) |
+| [CVE-2026-164006](https://www.cve.org/CVERecord?id=CVE-2026-164006) | Thelia | Stored XSS | Medium 4.6 (v4.0) |
 | [CVE-2026-105397](https://www.cve.org/CVERecord?id=CVE-2026-105397) | LearnPress | Stored XSS | Medium 5.1 (v4.0) |
 <!-- PROFILE:RESEARCH:END -->
 
